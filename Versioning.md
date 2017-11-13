@@ -57,3 +57,15 @@ This is somewhat analogous to FHIR IGs / profiles in that they can declare a dep
 **Disadvantages**:
 * **Reference Management**: To have referential integrity, references between independently versioned packaged must still be carefully managed and coordinated.  For example, if the Oncology IG depends on the Radiology IG, then it must ensure that it and the Radiology IG version it uses point to the same shared dependencies (e.g., SHR Core).
 * **Still Combinatorial Possibilities**: Although not nearly as bad as in approach 2, implementing systems would still need to declare the specific versions of SHR Core and each IG they support.
+
+# Semantic Versioning
+
+Regardless of the approach used (version together, version separately, or hybrid), semantic versioning is recommended.  This will allow insight into the impact/significance of a release.  According to [semantic versioning 2.0](http://semver.org/):
+
+> Given a version number MAJOR.MINOR.PATCH, increment the:
+>
+> * MAJOR version when you make incompatible API changes,
+> * MINOR version when you add functionality in a backwards-compatible manner, and
+> * PATCH version when you make backwards-compatible bug fixes.
+>
+> Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
