@@ -69,3 +69,28 @@ Regardless of the approach used (version together, version separately, or hybrid
 > * PATCH version when you make backwards-compatible bug fixes.
 >
 > Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
+
+# Other Considerations
+
+## Versioning of Value Sets and Code Systems
+
+Some value sets enumerate a set of possible values, with each one having an intentionally very different semantic meaning (e.g., a _status_ value set with values such as _not\_started_ and _completed_).  Changes to these value sets are always significant.
+
+In this case, the value set should probably never be re-versioned without a corresponding re-versioning of the data elements that use it (since it is core to the element's definition).
+
+Other value sets may capture a set of synonyms or closely related values (e.g., an _aspirin_ value set with values indicating different brand names).  Changes to these value sets may be less significant, especially when the changes are only additive.
+
+In this case, values may change frequently (e.g., as new medications come to market), so re-versioning the SHR every time new values are added would be disruptive.
+
+There are likely three possible approaches here:
+1. Always version value sets according to the same strategy as elements (likely, "version together").
+2. Allow value sets to be versioned independently, but encourage "coordinated versioning" when a value set is core to an element's definition.
+3. Always version value sets according to the same strategy as elements, and encourage authors to use [VSAC](https://vsac.nlm.nih.gov/) for value sets that may require frequent, but insignificant, changes.
+
+Regardless of approach, since value sets are referenced via URIs, it should be possible to embed versioning requirements into the URI if a data element author needs to be specific about the version of the value set used.
+
+## Versioning of Mappings
+
+Mappings to other representations, such as FHIR, do not necessarily need to be developed in tandem with data element definitions (although sometimes target representations may help to inform the development of a data element itself).
+
+This being the case, mappings could potentially identify the version of SHR data elements they are mapped against, and also indicate an independent version number for the mapping itself.  This would allow mappings to evolve over time independent of the data elements (or perhaps on the schedule of the target representation).
