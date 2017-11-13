@@ -16,10 +16,44 @@ In order to ensure consistency and stability across SHR definitions and implemen
 
 # Approaches
 
-While there may be many possible approaches, the main approaches break down according to granularity of how much data is captured in a given version.
+While there may be many possible approaches, a significant factor is the granularity at which you version.  Consider these two extremes:
 
-## Approach 1: Version at the Global Level
+## Approach 1: Version Everything Together
 
-## Approach 2: Version at the Namespace or Package Level
+In this approach, the entire set of SHR data elements shares a single version number.  If any element is changed, the version number for the entire set is incremented.  This is the approach followed by HL7 FHIR.
 
-## Approach 3: Version at the Element Level
+**Advantages**:
+* **Simplicity**: There is only a single version to manage at a time.
+* **Consistency**: References between elements are always consistent since they never cross versions.
+
+**Disadvantages**:
+* **Coordinated Development**: Since everything is versioned together, releases must be coordinated between all authors, and cannot be finalized until _every_ element is ready.
+* **What Changed?**: Since the version is incremented for _everything_, it can be difficult to determine which elements changed and which did not.  Even a single minor bug fix requires the entire set to be re-versioned.
+
+## Approach 2: Version Everything Separately
+
+In this approach, every single data element is versioned on its own.  A data element only changes versions if its own definition has changed.  This, however, also requires it to declare the versions of every element it references.
+
+**Advantages**:
+* **Independence**: Authors can edit and release data elements on their own schedule with no need to coordinate development.
+* **Specificity**: It's easy to determine if an element has changed from one version to another, because it's version only changes when it has been changed.
+
+**Disadvantages**:
+* **Tedious at Scale**: Managing a large set of independently versioned elements at scale is very tedious.
+* **Ripple Effect**: When an element updates its version, any other elements that reference it may need to update their definitions to reference the new version.  When they do this, they must increment their own version, which then affects any elements that reference them.  This may produce a significant ripple effect.
+* **Mismatched Versions**: It's easy to run into situations where a single record may require multiple versions of the same element due to chained references (e.g., `A.1 requires B.1 and C.1`, but `B.1 requires D.1` while `C.1 requires D.2`).
+* **Combinatorial Possibilities**: There may be thousands of different possible combinations of data element versions.  In order to be feasible for implementation, higher level version packages would still need to be defined (identifying every version of every element in the set) -- thereby having the disadvantages of both the "version together" and "version separately" approaches without most of the advantages.
+
+## Hybrid
+
+It's also possible to determine a strategy that involves elements of both approaches.  For example, instead of versioning _everything_ together, certain "packages" could be versioned together (e.g., SHR Core, or specific IGs).
+
+This is somewhat analogous to FHIR IGs / profiles in that they can declare a dependency on a specific version of FHIR and other IGs, but increment their own version independently.
+
+**Advantages**:
+* **Simplicity**: Managing at high levels (such as SHR core or IGs) is still practical, especially if their definitions are already managed in separate repositories.
+* **Improved Independence**: SHR Core releases can happen on their own schedule, even if independent IGs are not yet ready.  IGs can also increment as they see fit.  This may be a more workable collaborative model -- and if SHR wishes to allow unmanaged (de-centralized) extension, may be the _only_ viable model.
+
+**Disadvantages**:
+* **Reference Management**: To have referential integrity, references between independently versioned packaged must still be carefully managed and coordinated.  For example, if the Oncology IG depends on the Radiology IG, then it must ensure that it and the Radiology IG version it uses point to the same shared dependencies (e.g., SHR Core).
+* **Still Combinatorial Possibilities**: Although not nearly as bad as in approach 2, implementing systems would still need to declare the specific versions of SHR Core and each IG they support.
