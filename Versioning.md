@@ -36,7 +36,7 @@ In this approach, every single data element is versioned on its own.  A data ele
 
 **Advantages**:
 * **Independence**: Authors can edit and release data elements on their own schedule with no need to coordinate development.
-* **Specificity**: It's easy to determine if an element has changed from one version to another, because it's version only changes when it has been changed.
+* **Specificity**: It's easy to determine if an element has changed from one version to another, because its version only changes when it has been changed.
 
 **Disadvantages**:
 * **Tedious at Scale**: Managing a large set of independently versioned elements at scale is very tedious.
@@ -55,8 +55,8 @@ This is somewhat analogous to FHIR IGs / profiles in that they can declare a dep
 * **Improved Independence**: SHR Core releases can happen on their own schedule, even if independent IGs are not yet ready.  IGs can also increment as they see fit.  This may be a more workable collaborative model -- and if SHR wishes to allow unmanaged (de-centralized) extension, may be the _only_ viable model.
 
 **Disadvantages**:
-* **Reference Management**: To have referential integrity, references between independently versioned packaged must still be carefully managed and coordinated.  For example, if the Oncology IG depends on the Radiology IG, then it must ensure that it and the Radiology IG version it uses point to the same shared dependencies (e.g., SHR Core).
-* **Still Combinatorial Possibilities**: Although not nearly as bad as in approach 2, implementing systems would still need to declare the specific versions of SHR Core and each IG they support.
+* **Reference Management**: To have referential integrity, references between independently versioned packages must still be carefully managed and coordinated.  For example, if the Oncology IG depends on the Radiology IG, then it must ensure that it and the Radiology IG version it uses point to the same shared dependencies (e.g., SHR Core).
+* **Combinatorial Possibilities**: Although not nearly as bad as in approach 2, implementing systems would still need to declare the specific versions of SHR Core and each IG they support.
 
 # Semantic Versioning
 
@@ -70,15 +70,45 @@ Regardless of the approach used (version together, version separately, or hybrid
 >
 > Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
 
+While semantic versioning is usually applied to software releases, it is abstract enough to apply to versioning of SHR definitions as well.  What constitutes MAJOR, MINOR, or PATCH changes must be defined in terms of the item that is being modified.
+
+For a given system built on SHR version `sMAJOR.sMINOR.sPATCH` and data instances based on SHR version `dMAJOR.dMINOR.dPATCH`:
+* If `sMAJOR != dMAJOR` or `sMINOR < dMINOR`, they are incompatible
+* If `sMAJOR == dMAJOR` and `sMINOR >= dMINOR`, the system can process the data _losslessly_
+* PATCH versions are insignificant
+
+## SEMVER for Data Element Definitions
+
+Given a version number MAJOR.MINOR.PATCH, increment the:
+* MAJOR version when data element changes render existing instances invalid.  This might include changes such as renaming or removing an element, changing an element's inheritance tree, adding a new required field, renaming or removing a field, adding a new constraint to a field, narrowing cardinality of a field, or narrowing existing constraints on a field.  This would also apply when an element's semantic meaning has significantly changed, but authors should _never_ significantly change an element's semantic meaning once it has been defined and published.
+* MINOR version when data element changes do not render existing instances invalid, but rather, loosen or expand their definition.  This might include changes such as adding a new element, adding a new optional field, widening the cardinality of a field, widening existing constraints on a field, or removing existing constraints on a field.
+* PATCH version when data element changes do not change the structure or meaning of the element.  This might include changes to the text "Description", updates to the "Concept" (as long as semantic meaning is not changed), or changes to comments in the source code.
+
+## SEMVER for Value Set Definitions
+
+Given a version number MAJOR.MINOR.PATCH, increment the:
+* MAJOR version when value set changes might exclude a code that was previously included in the value set.
+* MINOR version when value set changes might include a code that was previously excluded from the value set.
+* PATCH version when value set changes do not change actual code membership.  This might include changes to the text "Description" or display values.
+
+## SEMVER for Mapping Definitions
+
+TODO: Is this too strict?  Should mapping versioning be a little looser?
+
+Given a version number MAJOR.MINOR.PATCH, increment the:
+* MAJOR version when mapping changes produce output that is incompatible with previous versions of the output.  This might include changes such as changing the target spec or target spec version, removing an existing mapping, changing the target element in an existing mapping, changing a target field in an existing mapping, or changing a target constraint in an existing mapping.
+* MINOR version when mapping changes produce output that is still compatible with previous versions of the output.  This might include adding new mappings, adding new field mappings to existing mappings, or loosening constraints in existing mappings.
+* PATCH version when mapping changes fix a bug that does not cause the output to be incompatible with previous versions of the output.  This is similar to MINOR, except it is reserved for only those changes that truly address bugs.
+
 # Other Considerations
 
 ## Versioning of Value Sets and Code Systems
 
 Some value sets enumerate a set of possible values, with each one having an intentionally very different semantic meaning (e.g., a _status_ value set with values such as _not\_started_ and _completed_).  Changes to these value sets are always significant.
 
-In this case, the value set should probably never be re-versioned without a corresponding re-versioning of the data elements that use it (since it is core to the element's definition).
+In this case, the value set should probably never be re-versioned without a corresponding re-versioning of the data elements that use it (since it is core to those elements' definitions).
 
-Other value sets may capture a set of synonyms or closely related values (e.g., an _aspirin_ value set with values indicating different brand names).  Changes to these value sets may be less significant, especially when the changes are only additive.
+Other value sets may capture a set of synonyms or closely related values (e.g., an _aspirin_ value set with values indicating different brands).  Changes to these value sets may be less significant, especially when the changes are only additive.
 
 In this case, values may change frequently (e.g., as new medications come to market), so re-versioning the SHR every time new values are added would be disruptive.
 
