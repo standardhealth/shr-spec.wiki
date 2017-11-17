@@ -80,25 +80,49 @@ For a given system built on SHR version `sMAJOR.sMINOR.sPATCH` and data instance
 ## SEMVER for Data Element Definitions
 
 Given a version number MAJOR.MINOR.PATCH, increment the:
-* MAJOR version when data element changes render existing instances invalid.  This might include changes such as renaming or removing an element, changing an element's inheritance tree, adding a new required field, renaming or removing a field, adding a new constraint to a field, narrowing cardinality of a field, or narrowing existing constraints on a field.  This would also apply when an element's semantic meaning has significantly changed, but authors should _never_ significantly change an element's semantic meaning once it has been defined and published.
-* MINOR version when data element changes do not render existing instances invalid, but rather, loosen or expand their definition.  This might include changes such as adding a new element, adding a new optional field, widening the cardinality of a field, widening existing constraints on a field, or removing existing constraints on a field.
-* PATCH version when data element changes do not change the structure or meaning of the element.  This might include changes to the text "Description", updates to the "Concept" (as long as semantic meaning is not changed), or changes to comments in the source code.
+
+* MAJOR version when data element changes render existing instances invalid.
+  * renaming or removing an element
+  * changing an element's inheritance tree
+  * adding a new required field
+  * renaming or removing a field
+  * adding a new constraint to a field
+  * narrowing cardinality of a field
+  * narrowing existing constraints on a field
+* MINOR version when data element changes do not render existing instances invalid, but rather, loosen or expand their definition.
+  * adding a new element
+  * adding a new optional field
+  * widening the cardinality of a field
+  * widening existing constraints on a field
+  * removing existing constraints on a field
+* PATCH version when data element changes do not change the structure or meaning of the element.
+  * changing the text "Description"
+  * updating the "Concept" (as long as semantic meaning is not changed)
+  * changing comments in the source code
 
 ## SEMVER for Value Set Definitions
 
 Given a version number MAJOR.MINOR.PATCH, increment the:
 * MAJOR version when value set changes might exclude a code that was previously included in the value set.
 * MINOR version when value set changes might include a code that was previously excluded from the value set.
-* PATCH version when value set changes do not change actual code membership.  This might include changes to the text "Description" or display values.
+* PATCH version when value set changes do not change actual code membership.
 
 ## SEMVER for Mapping Definitions
 
 TODO: Is this too strict?  Should mapping versioning be a little looser?
 
 Given a version number MAJOR.MINOR.PATCH, increment the:
-* MAJOR version when mapping changes produce output that is incompatible with previous versions of the output.  This might include changes such as changing the target spec or target spec version, removing an existing mapping, changing the target element in an existing mapping, changing a target field in an existing mapping, or changing a target constraint in an existing mapping.
-* MINOR version when mapping changes produce output that is still compatible with previous versions of the output.  This might include adding new mappings, adding new field mappings to existing mappings, or loosening constraints in existing mappings.
-* PATCH version when mapping changes fix a bug that does not cause the output to be incompatible with previous versions of the output.  This is similar to MINOR, except it is reserved for only those changes that truly address bugs.
+* MAJOR version when mapping changes produce output that is incompatible with previous versions of the output.
+  * changing the target spec or target spec version
+  * removing an existing mapping
+  * changing the target element in an existing mapping
+  * changing a target field in an existing mapping
+  * changing a target constraint in an existing mapping
+* MINOR version when mapping changes produce output that is still compatible with previous versions of the output.  
+  * adding new mappings
+  * adding new field mappings to existing mappings
+  * loosening constraints in existing mappings
+* PATCH version when mapping changes fix a bug that does not cause the output to be incompatible with previous versions of the output.
 
 # Other Considerations
 
