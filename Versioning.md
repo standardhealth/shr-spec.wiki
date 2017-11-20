@@ -14,9 +14,17 @@ In order to ensure consistency and stability across SHR definitions and implemen
 **The SHR versioning strategy _may_ support the following features:**
 * Independently versioned terminologies (to allow terminologies to evolve separately from data element definitions)
 
+## Out of Scope: Maturity Levels
+
+Maturity levels are closely related to versioning, in that they indicate the degree of change that can be expected for a given definition.  Very mature definitions are not expected to change in significant ways, where as less mature definitions may be subject to significant change.
+
+While identification of a maturity model for SHR definitions is important, it will be addressed separately.  Given the compositional nature of SHR, there are complications to consider -- for example, can a definition with a high maturity level contain a field with a lower maturity level?  If so, what does maturity really indicate?
+
+For now, we are tabling these questions and proposing only how versioning should work, independent of any maturity model.
+
 # Approaches
 
-While there may be many possible approaches, a significant factor is the granularity at which you version.  Consider these two extremes:
+While there may be many possible approaches to versioning, a significant factor is the granularity at which you version.  Consider these two extremes:
 
 ## Approach 1: Version Everything Together
 
@@ -84,7 +92,7 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
 * MAJOR version when data element changes render existing instances invalid.
   * renaming or removing an element
   * changing an element's inheritance tree
-  * adding a new required field
+  * adding a new required or modifier field
   * renaming or removing a field
   * adding a new constraint to a field
   * narrowing cardinality of a field
