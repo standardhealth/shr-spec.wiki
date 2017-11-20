@@ -22,7 +22,7 @@ While identification of a maturity model for SHR definitions is important, it wi
 
 For now, we are tabling these questions and proposing only how versioning should work, independent of any maturity model.
 
-# Approaches
+# Versioning Approaches
 
 While there may be many possible approaches to versioning, a significant factor is the granularity at which you version.  Consider these two extremes:
 
