@@ -26,45 +26,43 @@ For now, we are tabling these questions and proposing only how versioning should
 
 While there may be many possible approaches to versioning, a significant factor is the granularity at which you version.  Consider these two extremes:
 
-## Approach 1: Version Everything Together
+## Extreme #1: Monolithic Versioning
 
 In this approach, the entire set of SHR data elements shares a single version number.  If any element is changed, the version number for the entire set is incremented.  This is the approach followed by HL7 FHIR.
 
-**Advantages**:
-* **Simplicity**: There is only a single version to manage at a time.
-* **Consistency**: References between elements are always consistent since they never cross versions.
+This has the advantage of simplicity and consistency, since there are never any inter-version references.  On the other hand, it requires a very high level of coordination between _all_ authors.  Every author must be in lock-step, causing long and complicated release schedules.
 
-**Disadvantages**:
-* **Coordinated Development**: Since everything is versioned together, releases must be coordinated between all authors, and cannot be finalized until _every_ element is ready.
-* **What Changed?**: Since the version is incremented for _everything_, it can be difficult to determine which elements changed and which did not.  Even a single minor bug fix requires the entire set to be re-versioned.
+## Extreme #2: Hyper-Specific Versioning
 
-## Approach 2: Version Everything Separately
+In this approach, every single data element is versioned on its own, and only changes versions if its own definition has changed.  This also requires that data elements declare the versions of every element they reference.
 
-In this approach, every single data element is versioned on its own.  A data element only changes versions if its own definition has changed.  This, however, also requires it to declare the versions of every element it references.
+This has the advantage of allowing every author to edit and release data elements on their own schedule.  Managing large sets of independently versioned data elements, however, is very tedious -- and there can be any number of combinatorial possibilities of interacting versions.  In addition, when a data element version changes, all other elements that reference it must also change (giving this approach a viral property).
 
-**Advantages**:
-* **Independence**: Authors can edit and release data elements on their own schedule with no need to coordinate development.
-* **Specificity**: It's easy to determine if an element has changed from one version to another, because its version only changes when it has been changed.
+## Proposed Approach: Package-Level Versioning
 
-**Disadvantages**:
-* **Tedious at Scale**: Managing a large set of independently versioned elements at scale is very tedious.
-* **Ripple Effect**: When an element updates its version, any other elements that reference it may need to update their definitions to reference the new version.  When they do this, they must increment their own version, which then affects any elements that reference them.  This may produce a significant ripple effect.
-* **Mismatched Versions**: It's easy to run into situations where a single record may require multiple versions of the same element due to chained references (e.g., `A.1 requires B.1 and C.1`, but `B.1 requires D.1` while `C.1 requires D.2`).
-* **Combinatorial Possibilities**: There may be thousands of different possible combinations of data element versions.  In order to be feasible for implementation, higher level version packages would still need to be defined (identifying every version of every element in the set) -- thereby having the disadvantages of both the "version together" and "version separately" approaches without most of the advantages.
+The proposed approach (naturally) falls between the two extremes: while not versioning _everything_ together, it versions at a high-enough level to reduce the burden of hyper-specific versioning.  In this approach, we introduce the concept of a "package", which is a set of namespaces that are versioned and released together.
 
-## Hybrid
+### The SHR Core Package
 
-It's also possible to determine a strategy that involves elements of both approaches.  For example, instead of versioning _everything_ together, certain "packages" could be versioned together (e.g., SHR Core, or specific IGs).
+The SHR Core package contains the core namespaces and definitions that every other package will be based upon.  This includes common elements like `CodeableConcept`, `Quantity`, and `Name`.  It also includes `PersonOfRecord` and all of its fields, as well as base elements like `Problem`, `Procedure`, etc.  It does _not_, however, include elements related to specific domains (e.g., Oncology).
 
-This is somewhat analogous to FHIR IGs / profiles in that they can declare a dependency on a specific version of FHIR and other IGs, but increment their own version independently.
+The SHR Core package is analogous to FHIR's un-profiled resources, and cannot depend on any other packages.
 
-**Advantages**:
-* **Simplicity**: Managing at high levels (such as SHR core or IGs) is still practical, especially if their definitions are already managed in separate repositories.
-* **Improved Independence**: SHR Core releases can happen on their own schedule, even if independent IGs are not yet ready.  IGs can also increment as they see fit.  This may be a more workable collaborative model -- and if SHR wishes to allow unmanaged (de-centralized) extension, may be the _only_ viable model.
+### Domain Packages
 
-**Disadvantages**:
-* **Reference Management**: To have referential integrity, references between independently versioned packages must still be carefully managed and coordinated.  For example, if the Oncology IG depends on the Radiology IG, then it must ensure that it and the Radiology IG version it uses point to the same shared dependencies (e.g., SHR Core).
-* **Combinatorial Possibilities**: Although not nearly as bad as in approach 2, implementing systems would still need to declare the specific versions of SHR Core and each IG they support.
+Specific domains, like Oncology, are each their own package.  They can contain multiple, unique namespaces and data elements, specific to their own domain.  They may also declare dependencies on other packages, and must indicate the package versions that they rely upon.  To allow some flexibility, we will enable an approach to declaring dependency versions similar to [NPM Semver for Consumers](https://docs.npmjs.com/getting-started/semantic-versioning#semver-for-consumers).
+
+This is somewhat analogous to FHIR IGs / profiles in that packages can declare a dependency on a specific version of FHIR and other IGs, but they increment their own version independently.
+
+### Advantages
+
+This approach allows SHR Core releases to happen on their own schedule, independent of domain-specific packages.  It also allows domain-specific package authors to release at their own pace, and supports the concept of de-centralized, open-world authoring.  In addition, this approach also provides a mechanism for cleanly delineating IGs from SHR Core and other packages they depend on.
+
+### Disadvantages
+
+This approach, however, still requires some level of coordination between authors.  If domain-level authors wish to release on the same schedule as SHR Core, they'll need to remain in sync w/ SHR Core between releases.  In addition, if one domain-level package relies on another domain-level package, they must ensure that they both use compatible versions of SHR Core.
+
+A second disadvantage, which we must seriously consider, is that some tasks become very difficult in this framework.  For example, there is not a simple way for a domain-level author to add a domain-specific field to `PersonOfRecord`.  They could create a new element _based on_ `PersonOfRecord`, but that would then require instances to declare their type as the non-core variant of `PersonOfRecord`.  This becomes even more problematic if two domain-level authors _both_ want to add fields to `PersonOfRecord`.  In FHIR, this use case would be covered by extensions -- but SHR doesn't have the same concept of arbitrary late-bound extensions like FHIR does.
 
 # Semantic Versioning
 
