@@ -77,6 +77,18 @@ Mappings to other representations, such as FHIR, do not necessarily need to be d
 This being the case, mappings should be packaged and versioned separately from the definitional aspects of SHR. 
  These mapping packages should have their own versions, but must also identify the version of SHR data elements they provide mappings for.  This allows mappings to evolve over time independent of the data elements.
 
+# What's Needed to Implement This
+
+In order to implement this approach, there are several significant changes needed to the tooling and definitions.
+
+First, we need a way for authors to indicate a package version, and for that version to be persisted in the canonical JSON.
+
+Second, we need a way to support individual "packages" and the dependencies between them.
+
+Third, we need a way to support "mapping packages" separately.
+
+Fourth, we need to determine which of the existing definitions go into "SHR Core" and split the others into meaningful packages.
+
 # Semantic Versioning
 
 Regardless of the approach used (version together, version separately, or hybrid), semantic versioning is recommended.  This will allow insight into the impact/significance of a release.  According to [semantic versioning 2.0](http://semver.org/):
