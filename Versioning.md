@@ -96,49 +96,48 @@ For a given system built on SHR version `sMAJOR.sMINOR.sPATCH` and data instance
 * If `sMAJOR == dMAJOR` and `sMINOR >= dMINOR`, the system can process the data _losslessly_
 * PATCH versions are insignificant
 
-## SEMVER for Data Element Definitions
+## SEMVER for Packages
 
 Given a version number MAJOR.MINOR.PATCH, increment the:
 
-* MAJOR version when data element changes render existing instances invalid.
-  * renaming or removing an element
-  * changing an element's inheritance tree
-  * adding a new required or modifier field
-  * renaming or removing a field
-  * adding a new constraint to a field
-  * narrowing cardinality of a field
-  * narrowing existing constraints on a field
-* MINOR version when data element changes do not render existing instances invalid, but rather, loosen or expand their definition.
-  * adding a new element
-  * adding a new optional field
-  * widening the cardinality of a field
-  * widening existing constraints on a field
-  * removing existing constraints on a field
-* PATCH version when data element changes do not change the structure or meaning of the element.
-  * changing the text "Description"
-  * updating the "Concept" (as long as semantic meaning is not changed)
-  * changing comments in the source code
+* **MAJOR** version when
+  * **data element** changes render existing instances invalid
+    * renaming or removing an element
+    * changing an element's inheritance tree
+    * adding a new required or modifier field
+    * renaming or removing a field
+    * adding a new constraint to a field
+    * narrowing cardinality of a field
+    * narrowing existing constraints on a field
+  * **value set** changes might exclude a code that was previously included in the value set.
+* **MINOR** version when
+  * **data element** changes do not render existing instances invalid, but rather, loosen or expand their definition
+    * adding a new element
+    * adding a new optional field
+    * widening the cardinality of a field
+    * widening existing constraints on a field
+    * removing existing constraints on a field
+  * **value set** changes might include a code that was previously excluded from the value set
+* **PATCH** version when
+  * **data element** changes do not change the structure or meaning of the element
+    * changing the text "Description"
+    * updating the "Concept" (as long as semantic meaning is not changed)
+    * changing comments in the source code
+  * **value set** changes do not change actual code membership
 
-## SEMVER for Value Set Definitions
-
-Given a version number MAJOR.MINOR.PATCH, increment the:
-* MAJOR version when value set changes might exclude a code that was previously included in the value set.
-* MINOR version when value set changes might include a code that was previously excluded from the value set.
-* PATCH version when value set changes do not change actual code membership.
-
-## SEMVER for Mapping Definitions
+## SEMVER for Mapping Packages
 
 TODO: Is this too strict?  Should mapping versioning be a little looser?
 
 Given a version number MAJOR.MINOR.PATCH, increment the:
-* MAJOR version when mapping changes produce output that is incompatible with previous versions of the output.
+* **MAJOR** version when mapping changes produce output that is incompatible with previous versions of the output
   * changing the target spec or target spec version
   * removing an existing mapping
   * changing the target element in an existing mapping
   * changing a target field in an existing mapping
   * changing a target constraint in an existing mapping
-* MINOR version when mapping changes produce output that is still compatible with previous versions of the output.  
+* **MINOR** version when mapping changes produce output that is still compatible with previous versions of the output
   * adding new mappings
   * adding new field mappings to existing mappings
   * loosening constraints in existing mappings
-* PATCH version when mapping changes fix a bug that does not cause the output to be incompatible with previous versions of the output.
+* **PATCH** version when mapping changes fix a bug that does not cause the output to be incompatible with previous versions of the output
