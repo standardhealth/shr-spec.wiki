@@ -60,13 +60,6 @@ Value sets that enumerate answers with different semantic meanings (e.g., a _sta
 
 Value sets that are simply a grouping of similar concepts (e.g., an _immunizations_ value set) may be managed inside or outside of the SHR tooling, depending on how often the _definition_ of the value set is expected to change. Value sets whose definition is likely to change frequently (for example, as new drugs come on the market) are better managed _outside_ of SHR packages, in a registry like VSAC.  This avoids frequent versioning of entire SHR packages.
 
-## Mappings
-
-Mappings to other representations, such as FHIR, do not necessarily need to be developed in tandem with data element definitions (although sometimes target representations may help to inform the development of a data element itself).
-
-This being the case, mappings should be packaged and versioned separately from the definitional aspects of SHR. 
- These mapping packages should have their own versions, but must also identify the version of SHR data elements they provide mappings for.  This allows mappings to evolve over time independent of the data elements.
-
 ### Package-Level Versioning Advantages
 
 This approach allows SHR Core releases to happen on their own schedule, independent of domain-specific packages.  It also allows domain-specific package authors to release at their own pace, and supports the concept of de-centralized, open-world authoring.  In addition, this approach also provides a mechanism for cleanly delineating IGs from SHR Core and other packages they depend on.
@@ -76,6 +69,13 @@ This approach allows SHR Core releases to happen on their own schedule, independ
 This approach, however, still requires some level of coordination between authors.  If domain-level authors wish to release on the same schedule as SHR Core, they'll need to remain in sync w/ SHR Core between releases.  In addition, if one domain-level package relies on another domain-level package, they must ensure that they both use compatible versions of SHR Core.
 
 A second disadvantage, which we must seriously consider, is that some tasks become very difficult in this framework.  For example, there is not a simple way for a domain-level author to add a domain-specific field to `PersonOfRecord`.  They could create a new element _based on_ `PersonOfRecord`, but that would then require instances to declare their type as the non-core variant of `PersonOfRecord`.  This becomes even more problematic if two domain-level authors _both_ want to add fields to `PersonOfRecord`.  In FHIR, this use case would be covered by extensions -- but SHR doesn't have the same concept of arbitrary late-bound extensions like FHIR does.
+
+# Mappings
+
+Mappings to other representations, such as FHIR, do not necessarily need to be developed in tandem with data element definitions (although sometimes target representations may help to inform the development of a data element itself).
+
+This being the case, mappings should be packaged and versioned separately from the definitional aspects of SHR. 
+ These mapping packages should have their own versions, but must also identify the version of SHR data elements they provide mappings for.  This allows mappings to evolve over time independent of the data elements.
 
 # Semantic Versioning
 
