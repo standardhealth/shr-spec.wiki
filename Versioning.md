@@ -54,11 +54,24 @@ Specific domains, like Oncology, are each their own package.  They can contain m
 
 This is somewhat analogous to FHIR IGs / profiles in that packages can declare a dependency on a specific version of FHIR and other IGs, but they increment their own version independently.
 
-### Advantages
+### Value Sets
+
+Value sets that enumerate answers with different semantic meanings (e.g., a _status_ value set) are considered _definitional_, and may be included in and versioned with their relevant packages.  They may, however, also be externally sourced from FHIR or [VSAC](https://vsac.nlm.nih.gov/).
+
+Value sets that are simply a grouping of similar concepts (e.g., an _immunizations_ value set) may be managed inside or outside of the SHR tooling, depending on how often the _definition_ of the value set is expected to change. Value sets whose definition is likely to change frequently (for example, as new drugs come on the market) are better managed _outside_ of SHR packages, in a registry like VSAC.  This avoids frequent versioning of entire SHR packages.
+
+## Mappings
+
+Mappings to other representations, such as FHIR, do not necessarily need to be developed in tandem with data element definitions (although sometimes target representations may help to inform the development of a data element itself).
+
+This being the case, mappings should be packaged and versioned separately from the definitional aspects of SHR. 
+ These mapping packages should have their own versions, but must also identify the version of SHR data elements they provide mappings for.  This allows mappings to evolve over time independent of the data elements.
+
+### Package-Level Versioning Advantages
 
 This approach allows SHR Core releases to happen on their own schedule, independent of domain-specific packages.  It also allows domain-specific package authors to release at their own pace, and supports the concept of de-centralized, open-world authoring.  In addition, this approach also provides a mechanism for cleanly delineating IGs from SHR Core and other packages they depend on.
 
-### Disadvantages
+### Package-Level Versioning Disadvantages
 
 This approach, however, still requires some level of coordination between authors.  If domain-level authors wish to release on the same schedule as SHR Core, they'll need to remain in sync w/ SHR Core between releases.  In addition, if one domain-level package relies on another domain-level package, they must ensure that they both use compatible versions of SHR Core.
 
@@ -129,28 +142,3 @@ Given a version number MAJOR.MINOR.PATCH, increment the:
   * adding new field mappings to existing mappings
   * loosening constraints in existing mappings
 * PATCH version when mapping changes fix a bug that does not cause the output to be incompatible with previous versions of the output.
-
-# Other Considerations
-
-## Versioning of Value Sets and Code Systems
-
-Some value sets enumerate a set of possible values, with each one having an intentionally very different semantic meaning (e.g., a _status_ value set with values such as _not\_started_ and _completed_).  Changes to these value sets are always significant.
-
-In this case, the value set should probably never be re-versioned without a corresponding re-versioning of the data elements that use it (since it is core to those elements' definitions).
-
-Other value sets may capture a set of synonyms or closely related values (e.g., an _aspirin_ value set with values indicating different brands).  Changes to these value sets may be less significant, especially when the changes are only additive.
-
-In this case, values may change frequently (e.g., as new medications come to market), so re-versioning the SHR every time new values are added would be disruptive.
-
-There are likely three possible approaches here:
-1. Always version value sets according to the same strategy as elements (likely, "version together").
-2. Allow value sets to be versioned independently, but encourage "coordinated versioning" when a value set is core to an element's definition.
-3. Always version value sets according to the same strategy as elements, and encourage authors to use [VSAC](https://vsac.nlm.nih.gov/) for value sets that may require frequent, but insignificant, changes.
-
-Regardless of approach, since value sets are referenced via URIs, it should be possible to embed versioning requirements into the URI if a data element author needs to be specific about the version of the value set used.
-
-## Versioning of Mappings
-
-Mappings to other representations, such as FHIR, do not necessarily need to be developed in tandem with data element definitions (although sometimes target representations may help to inform the development of a data element itself).
-
-This being the case, mappings could potentially identify the version of SHR data elements they are mapped against, and also indicate an independent version number for the mapping itself.  This would allow mappings to evolve over time independent of the data elements (or perhaps on the schedule of the target representation).
