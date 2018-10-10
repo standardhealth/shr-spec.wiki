@@ -12,3 +12,65 @@ CIMPL needs a packaging mechanism to allow dependencies to be declared in a simp
 - Simple to use with minimal-to-no extra software installation needed
 - Leverage existing software as much as possible (i.e., we probably don't need to invent something)
 - Leverage existing repositories as much as possible (i.e., we probably don't need to maintain a repository server)
+
+# Proposed Approach
+
+Adopting the NPM packaging mechanism best addresses the requirements:
+- NPM dependencies are declared in a simple `package.json` file
+- NPM has robust support for semantic versioning and using wildcards to identify versions
+- NPM/Yarn have capabilities for resolving conflicting transitive dependencies in smart ways
+- Since authors already need NPM/Yarn to run the tools, no additional software is needed
+- The NPM repository can be used for publishing/retrieving
+
+In addition to fulfilling requirements, there are additional advantages:
+- A cimpl-builder can be easily setup and run from the package.json, potentially avoiding the need to separately install shr-cli
+- A cimpl-tester can be easily setup and run from the package.json, allowing for simple testing
+- FHIR has also moved to NPM packaging for IGs, so there is consistency (but note we can't/shouldn't share the same package name between IG and CIMPL)
+
+## Potential Project Structure
+
+```
+- cimpl-oncology
+  - src/
+    - oncology.txt
+    - oncology-vs.txt
+    - oncology-map.txt
+  - doc/
+    - index.html
+  - config.json
+  - package.json
+  - README.md
+```
+
+## Potential Dependency Declaration in CIMPL
+
+```
+Grammar:      DataElement 6.1
+Namespace:    oncology
+Description:  "SHR implementation of oncology data elements."
+Dependencies: cimpl-fhir-r3-types // NOTE: cimpl-core is always implied
+```
+
+_Note that `Dependencies` replaces what used to be `Uses`._
+
+## Potential NPM package.json File
+
+```json
+{
+  "name": "cimpl-oncology",
+  "version": "1.0.0",
+  "description": "CIMPL Module for Oncology Definitions",
+  "dependencies": {
+    "cimpl-core": "^1.1.0",
+    "cimpl-fhir-r3-types": "^1.0.0",
+  },
+  "devDependencies": {
+    "cimpl-builder": "^1.0.0",
+    "cimpl-tester": "^1.0.0"
+  },
+  "scripts": {
+    "build": "./node_modules/simpl-tester/bin/build ./src",
+    "test": "./node_modules/simpl-tester/bin/test ./src"
+  }
+}
+```
