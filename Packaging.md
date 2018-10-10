@@ -96,3 +96,4 @@ This means that the importers/exporters need to be updated to know how to find a
   - For example, ES6 classes are no good if they don't also have the exported ES6 classes they depend on
   - But you don't want the Oncology IG to contain all the profiles from its dependencies
 - How should we handle potential conflicts/mismatches between transient dependencies w/ different versions?
+- At what granularity should we split packages? For example, do all "base classes" (like Condition, Observation, etc) go in one base classes package?  Or do we have packages for cimpl-conditions, cimpl-observations, etc?
