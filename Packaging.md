@@ -74,3 +74,23 @@ _Note that `Dependencies` replaces what used to be `Uses`._
   }
 }
 ```
+
+## How It Works (High Level)
+
+- Author runs npm/yarn to download dependencies
+- Author runs `yarn build` to start the build process (formerly `shr-cli`)
+- CLI enumerates dependencies and imports each one as SHR models
+  - resulting models are stored in a map w/ dependency name as the key
+- CLI builds current project passing in built dependency map
+
+This means that the importers/exporters need to be updated to know how to find and use dependency definitions -- and potentially to treat them differently (e.g., don't necessarily _export_ the dependencies).
+
+# Open Questions
+
+- Should packages contain CIMPL, CIMCORE, or both?
+  - Related: What is CIMCORE's place in this world?
+- Should packages support/allow multiple namespaces?
+- How do exporters work re: dependencies (e.g., how/when should they export them?)
+  - For example, ES6 classes are no good if they don't also have the exported ES6 classes they depend on
+  - But you don't want the Oncology IG to contain all the profiles from its dependencies
+- How should we handle potential conflicts/mismatches between transient dependencies w/ different versions?
