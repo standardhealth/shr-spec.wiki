@@ -4,6 +4,8 @@ Currently, every CIMPL project must fully contain all other CIMPL definitions it
 
 CIMPL needs a packaging mechanism to allow dependencies to be declared in a simple configuration file and automatically downloaded and used during the import and export process.  This should work in much the same way as NPM does for Node.js, Gradle/Maven does for Java, Bundler does for Ruby, etc.
 
+_NOTE: Also see [Versioning](../Versioning)_
+
 # Desired Features:
 
 - Simple declaration of dependencies in a text file (that can be version controlled)
