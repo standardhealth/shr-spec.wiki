@@ -42,6 +42,9 @@ When starting a new feature...
     git pull --rebase origin master
     ```
     (note: does not update master branch locally)
+  * Resolve any merge conflicts
+    * After staging the resolved files, `git rebase --continue`
+    * Or if things went terribly wrong, `git rebase --abort`
 * At any point you want to push your branch to the remote
   * First time:
     ```
