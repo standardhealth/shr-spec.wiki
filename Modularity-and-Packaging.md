@@ -131,3 +131,11 @@ markkramerus commented on Feb 21
 I noticed the version value on the profile is the version of the IG (see code snippet). This is not correct since the profile version and IG versions are independent of each other. You should be able to rev the IG without revising the profiles.
 
 <identifier> <system value="http://hl7.org/fhir/us/projectURL"/> <value value="shr.encounter.Encounter"/> </identifier> **<version value="0.6.0"/>** // this is the IG version <name value="Encounter"/> <display value="shr-encounter-Encounter"/> <status value="draft"/>
+
+From another open bug:
+To further modularity, we need the ability to have the fully qualified path reflect the publisher or owner. For example, the profile of AnatomicalLocation (may-2018-ballot branch) is:
+http://hl7.org/fhir/us/breastcancer/StructureDefinition/entity-AnatomicalLocation
+I'd like to be able to change this to:
+http://hl7.org/fhir/us/**cimi**/StructureDefinition/entity-AnatomicalLocation
+to reflect the fact that this particular profile is part of core cimi.
+
