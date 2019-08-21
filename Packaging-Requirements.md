@@ -1,6 +1,6 @@
 # Overview
 
-Currently, every CIMPL project must fully contain all other CIMPL definitions it depends on.  For example, CIMPL projects _must_ have local files with definitions for `CodeableConcept`, `Quantity`, `Entry`, etc., for the toolchain to work at all.  This is annoying for users and raises the barrier to entry.  In addition, this can lead to many problems, including unnecessary duplication of data, stale or conflicting definitions, and more.
+Currently, every CIMPL project must fully contain all other CIMPL definitions it depends on.  For example, CIMPL projects _must_ have local files with definitions for `Quantity`, `Entry`, etc., for the toolchain to work at all.  This is annoying for users and raises the barrier to entry.  In addition, this can lead to many problems, including unnecessary duplication of data, stale or conflicting definitions, and more.
 
 CIMPL needs a packaging mechanism to allow dependencies to be declared in a simple configuration file and automatically downloaded and used during the import and export process.  This should work in much the same way as NPM does for Node.js, Gradle/Maven does for Java, Bundler does for Ruby, etc.
 
@@ -89,8 +89,6 @@ This means that the importers/exporters need to be updated to know how to find a
 
 # Open Questions
 
-- Should packages contain CIMPL, CIMCORE, or both?
-  - Related: What is CIMCORE's place in this world?
 - Should packages support/allow multiple namespaces?
 - How do exporters work re: dependencies (e.g., how/when should they export them?)
   - For example, ES6 classes are no good if they don't also have the exported ES6 classes they depend on
