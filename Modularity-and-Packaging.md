@@ -8,7 +8,9 @@ _NOTE: Also see [Versioning](../Versioning)_
 
 # Desired Features:
 
-- Simple declaration of dependencies in a text file (that can be version controlled) ... to enable importing specific namespaces or even specific elements without having to import all of SHR.
+- Simple declaration of dependencies in a text file (that can be version controlled)
+    - to enable importing specific namespaces or even specific elements without having to import all of SHR
+    - Potentially remove the requirement for the `Uses` statement
 - Support for resolutions of dependency versions using semantic versioning
 - Some level of version deconfliction for transitive dependencies (e.g., A depends on X v1.1 and B depends on X v1.2).
 - Simple to use with minimal-to-no extra software installation needed
