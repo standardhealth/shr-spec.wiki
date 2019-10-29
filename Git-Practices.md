@@ -21,9 +21,18 @@ When starting a new feature...
   git checkout -b my_feature_branch
   ```
 * Do your stuff
+  
+After making changes to your files, stage the files:
   ```
   git add myfile.txt
-  git commit -m "My commit message"
+  ```
+If you want to stage all changed files, use:
+  ```
+  git add -A
+  ```
+Then commit the staged changes to your local branch:
+  ```
+   git commit -m "My commit message"
   ```
 * If there are changes on master you want to bring in
   * If you have uncommitted changes, commit or stash
