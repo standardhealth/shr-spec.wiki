@@ -74,9 +74,3 @@ When starting a new feature...
 # Consider squashing commits
 
 If you have lots and lots of not-too-meaningful commits, you can combine them into a single commit via the _squash_ feature of git.
-
-# Suggestions
-
-* Backup master as old-master
-* Make fhimi2 be master
-* Clean up old (dead) branches
